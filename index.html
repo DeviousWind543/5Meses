@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<title>Lucero ✧ Mi Estrella Eterna | 5 Meses de Amor</title>
+
+<!-- Google Fonts + Font Awesome 6 -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: #0a0507;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    color: #f5ede4;
+    min-height: 100vh;
+  }
+
+  /* fondo dinámico y lujoso */
+  .bg-luxury {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 20%, #1f1218, #020001);
+    z-index: -2;
+  }
+
+  .bg-stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(2px 2px at 20px 30px, #f9e0b0, rgba(0,0,0,0)),
+                      radial-gradient(1px 1px at 60px 120px, #ffd58c, rgba(0,0,0,0));
+    background-size: 200px 200px, 150px 150px;
+    background-repeat: repeat;
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: -1;
+    animation: starsFloat 60s linear infinite;
+  }
+
+  @keyframes starsFloat {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 400px 400px, -300px 200px; }
+  }
+
+  /* INTRO ESPECIAL LUCERO */
+  #intro {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: #000000cc;
+    backdrop-filter: blur(20px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 1000;
+    animation: fadeOutIntro 2.2s cubic-bezier(0.2, 0.9, 0.4, 1) 4.2s forwards;
+    gap: 1.5rem;
+    padding: 20px;
+  }
+
+  .intro-crystal {
+    text-align: center;
+    border: 1px solid rgba(255, 200, 140, 0.6);
+    padding: 2rem 1.8rem;
+    border-radius: 64px;
+    background: radial-gradient(circle, rgba(40,25,30,0.8), rgba(0,0,0,0.6));
+    box-shadow: 0 0 50px rgba(212, 175, 122, 0.3), 0 20px 35px rgba(0,0,0,0.5);
+    backdrop-filter: blur(12px);
+    max-width: 90%;
+  }
+
+  .intro-crystal h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, #ffefcf, #e4bc7c, #c2854b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerGold 2.5s infinite;
+  }
+
+  .intro-crystal p {
+    font-weight: 300;
+    font-size: 1rem;
+    margin-top: 1rem;
+    letter-spacing: 1.5px;
+    color: #f7e5cf;
+  }
+
+  @keyframes shimmerGold {
+    0% { background-position: -200%; }
+    100% { background-position: 200%; }
+  }
+
+  @keyframes fadeOutIntro {
+    0% { opacity: 1; visibility: visible; backdrop-filter: blur(20px);}
+    80% { opacity: 0.4; }
+    100% { opacity: 0; visibility: hidden; display: none; }
+  }
+
+  /* NAVEGACIÓN PREMIUM RESPONSIVE */
+  nav {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    max-width: 92vw;
+    background: rgba(12, 8, 10, 0.85);
+    backdrop-filter: blur(24px);
+    border-radius: 80px;
+    padding: 8px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem;
+    z-index: 200;
+    border: 1px solid rgba(212, 175, 122, 0.45);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  }
+
+  nav div {
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 50px;
+    transition: all 0.25s ease;
+    color: #f3e5d2;
+    font-family: 'Montserrat', sans-serif;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+
+  nav div i {
+    margin-right: 5px;
+    font-size: 0.8rem;
+  }
+
+  nav div:hover {
+    background: #d4af7a30;
+    color: #ffefcf;
+    transform: translateY(-2px);
+  }
+
+  /* secciones */
+  section {
+    min-height: 100vh;
+    padding: 95px 20px 110px;
+    display: none;
+    animation: aparecerSuave 0.6s cubic-bezier(0.2, 0.8, 0.4, 1);
+  }
+
+  .active {
+    display: block;
+  }
+
+  @keyframes aparecerSuave {
+    0% { opacity: 0; transform: translateY(20px); filter: blur(3px);}
+    100% { opacity: 1; transform: translateY(0); filter: blur(0);}
+  }
+
+  h1 {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: linear-gradient(135deg, #fff3e0, #e8cf9c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  @media (max-width: 550px) {
+    h1 { font-size: 1.9rem; white-space: normal; width: 100%; text-align: center; padding: 0 10px;}
+  }
+  h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 20%;
+    width: 60%;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #e4bc7c, #c2854b, transparent);
+  }
+
+  .card-lux {
+    background: rgba(25, 18, 20, 0.6);
+    backdrop-filter: blur(12px);
+    border-radius: 48px;
+    padding: 2rem 1.8rem;
+    margin: 1.2rem auto;
+    max-width: 800px;
+    border: 1px solid rgba(212, 175, 122, 0.35);
+    box-shadow: 0 20px 35px -12px rgba(0,0,0,0.6);
+    transition: all 0.35s;
+  }
+
+  button {
+    background: linear-gradient(115deg, #b56748, #943e2a);
+    border: none;
+    padding: 12px 32px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: 60px;
+    color: #fff7ef;
+    cursor: pointer;
+    transition: 0.25s;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  }
+
+  button:active { transform: scale(0.97);}
+
+  /* timeline vertical */
+  .timeline-star {
+    border-left: 2px solid #e4bc7c;
+    padding-left: 1.8rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .timeline-item {
+    margin-bottom: 2rem;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: "⭐";
+    position: absolute;
+    left: -2.55rem;
+    top: -2px;
+    font-size: 1.2rem;
+    text-shadow: 0 0 5px #ffcb8e;
+  }
+  .timeline-date {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #f7d9a0;
+  }
+  .timeline-text {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.45;
+  }
+
+  /* galería responsive */
+  .gallery-premium {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .gallery-card {
+    background: #1f181b50;
+    backdrop-filter: blur(5px);
+    border-radius: 32px;
+    overflow: hidden;
+    border: 1px solid rgba(212,175,122,0.3);
+    transition: all 0.4s;
+  }
+  .gallery-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .gallery-card:hover img {
+    transform: scale(1.02);
+  }
+  .caption {
+    padding: 0.8rem;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: #f3e0c4;
+  }
+
+  /* contador especial Lucero */
+  .counter-romance {
+    font-size: 1.6rem;
+    font-family: 'Cormorant Garamond', serif;
+    text-align: center;
+    background: #1f131a50;
+    border-radius: 60px;
+    padding: 1.8rem;
+  }
+  .counter-romance span {
+    font-weight: 700;
+    color: #ffdead;
+    font-size: 2.2rem;
+  }
+
+  /* botón que huye */
+  #no {
+    transition: all 0.15s ease;
+    position: relative;
+    display: inline-block;
+    margin-left: 15px;
+  }
+  .game-container {
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  /* corazones animados premium */
+  .floating-heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 6px #ffb87c);
+    animation: floatHeartUp 7s linear forwards;
+    z-index: 999;
+  }
+  @keyframes floatHeartUp {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0.9; }
+    100% { transform: translateY(-12vh) scale(1.1); opacity: 0; }
+  }
+
+  .secret-letter {
+    background: #221a1eaa;
+    border-left: 5px solid #e4bc7c;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 0.6rem;
+    margin: 20px 0 100px;
+    opacity: 0.5;
+  }
+
+  /* mejoras táctiles móviles */
+  @media (max-width: 620px) {
+    nav div { font-size: 0.65rem; padding: 5px 9px; }
+    nav div i { display: inline-block; margin-right: 3px; }
+    .card-lux { padding: 1.5rem; margin: 1rem 12px; }
+    .timeline-star { padding-left: 1.4rem; margin: 0 15px; }
+    .counter-romance { font-size: 1.2rem; }
+    .counter-romance span { font-size: 1.8rem; }
+    button { padding: 10px 26px; font-size: 0.85rem; }
+    .intro-crystal h1 { font-size: 2.2rem; }
+  }
+
+  @media (max-width: 450px) {
+    nav { padding: 5px 12px; gap: 0.2rem; }
+    nav div { font-size: 0.55rem; padding: 5px 7px; }
+    h1 { font-size: 1.7rem; }
+    .gallery-premium { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+    .gallery-card img { height: 150px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-luxury"></div>
+<div class="bg-stars"></div>
+
+<!-- INTRO con nombre LUCERO -->
+<div id="intro">
+  <div class="intro-crystal">
+    <h1>Lucero ✨ Mi Estrella</h1>
+    <p>Desde el 24 de octubre de 2025,<br>el universo me regaló su luz más brillante.<br>5 meses siendo tuyo ❤️</p>
+    <i class="fas fa-star" style="color:#f3cf96; margin-top: 15px; font-size: 28px; opacity:0.9;"></i>
+  </div>
+</div>
+
+<!-- AUDIO ROMÁNTICO (melodía suave) -->
+<audio id="bgAudio" loop preload="none">
+  <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_8f4b2c6d1a.mp3?filename=romantic-strings-121379.mp3" type="audio/mpeg">
+</audio>
+
+<!-- BARRA NAVEGACIÓN -->
+<nav>
+  <div onclick="go('home')"><i class="fas fa-star"></i> Inicio</div>
+  <div onclick="go('story')"><i class="fas fa-feather-alt"></i> Historia</div>
+  <div onclick="go('message')"><i class="fas fa-heart"></i> Carta</div>
+  <div onclick="go('time')"><i class="fas fa-infinity"></i> Tiempo</div>
+  <div onclick="go('gallery')"><i class="fas fa-camera"></i> Momentos</div>
+  <div onclick="go('game')"><i class="fas fa-gem"></i> Juego</div>
+</nav>
+
+<!-- SECCIONES PRINCIPALES -->
+
+<section id="home" class="active">
+  <h1>❀ Para ti, Lucero ❀</h1>
+  <div class="card-lux" style="text-align:center">
+    <i class="fas fa-moon-stars" style="color:#f3cf96; font-size: 44px; margin-bottom: 20px; display: block;"></i>
+    <p style="font-size:1.2rem; font-weight:300; line-height:1.6">No es solo una página digital…<br> 
+    es cada latido que siento por ti transformado en versos.<br>
+    <strong>5 meses</strong> desde aquel 24 de octubre que mi vida encontró sentido.<br>
+    Gracias por ser mi estrella guía, Lucero. ❤️</p>
+    <button onclick="go('story')" style="margin-top: 30px;"><i class="fas fa-arrow-right"></i> Navegar a nuestra historia</button>
+  </div>
+</section>
+
+<section id="story">
+  <h1>📖 Lucero: nuestra constelación</h1>
+  <div class="timeline-star">
+    <div class="timeline-item">
+      <div class="timeline-date">🌙 24 de octubre · 2025</div>
+      <div class="timeline-text">El día que dijiste “sí” y te convertiste oficialmente en mi novia. Lucero, desde entonces cada amanecer brilla más.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">💬 Noches de estrellas</div>
+      <div class="timeline-text">Conversaciones sin fin donde tu risa se volvió mi melodía favorita. Sin buscarlo, ya eras mi universo.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">❤️ El lazo eterno</div>
+      <div class="timeline-text">Dejaste de ser “alguien especial” para convertirte en mi hogar. Tu amor ilumina mi alma.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">✨ Hoy · 5 meses de magia</div>
+      <div class="timeline-text">Cada día te elijo, cada instante agradezco tenerte. Eres mi mejor historia de amor.</div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 30px;"><i class="fas fa-star-of-life" style="color:#e4bc7c; font-size: 1.8rem;"></i></div>
+</section>
+
+<section id="message">
+  <h1>💌 Carta abierta a mi Lucero</h1>
+  <div class="card-lux secret-letter" id="cartaAmor">
+    <!-- se llena con JS para personalización total -->
+  </div>
+</section>
+
+<section id="time">
+  <h1>⏳ Nuestro tiempo desde el 24 de octubre</h1>
+  <div class="card-lux counter-romance" id="counter">
+    <!-- contador en tiempo real -->
+  </div>
+  <div style="text-align: center; margin-top: 15px;"><i class="fas fa-hourglass-half"></i> Cada segundo late por ti, Lucero</div>
+</section>
+
+<section id="gallery">
+  <h1>📸 Mural de Admiración</h1>
+  <div class="gallery-premium">
+    <div class="gallery-card">
+      <img src="Luz.jpg" alt="Lucero y estrellas">
+      <div class="caption">🌙 Eres tan preciosa como la luna</div>
+    </div>
+    <div class="gallery-card">
+      <img src="Preciosa.jpg" alt="caminos">
+      <div class="caption">✨ Tu luz ilumina mis días</div>
+    </div>
+    <div class="gallery-card">
+      <img src="Beso.jpg" alt="atardecer">
+      <div class="caption">Me encantan tus labios</div>
+    </div>
+    <div class="gallery-card">
+      <img src="amor.jpg" alt="flores">
+      <div class="caption">🌸 Flores que no igualan tu belleza</div>
+    </div>
+  </div>
+  <p style="text-align: center; margin-top: 20px; font-style: italic; font-size: 0.85rem;">Cada imagen guarda un recuerdo que construimos juntos, mi Lucero.</p>
+</section>
+
+<section id="game">
+  <h1>💎 Pregunta con diamante 💎</h1>
+  <div class="card-lux game-container">
+    <p style="font-size: 1.25rem; margin-bottom: 35px;">Lucero, estrella de mi vida… <br> ¿Aceptas seguir siendo mi compañera de alma, mi razón de ser, mi todo por siempre?</p>
+    <button id="yesBtn" onclick="aceptarAmor()"><i class="fas fa-check-circle"></i> ¡Sí, siempre mi amor! ❤️</button>
+    <button id="no" onmouseover="huirBoton()" ontouchstart="huirBoton()">No me atrevo 😘</button>
+  </div>
+</section>
+
+<section id="secret">
+  <h1>🔐 Secreto estelar solo para ti</h1>
+  <div class="card-lux secret-letter">
+    <p style="font-size:1.3rem; text-align:center;">💫 Para mis ojos solo tú, Lucero 💫</p>
+    <p>Si has llegado hasta aquí, es porque tu corazón encontró el camino a mi alma. No quiero a alguien perfecto: te quiero a ti, con tu brillo único, con tu forma de querer que incendia mi ser. Eres mi lucero en la noche más oscura.</p>
+    <p>Y si me dejas, quiero seguir siendo el que te haga sonreír cada día, quien te escriba cartas invisibles, quien te sostenga cuando el mundo pese. Porque <strong>desde el 24 de octubre de 2025</strong> supe que no hay nadie más.</p>
+    <p style="margin-top: 20px;"><i class="fas fa-feather-alt"></i> Con todo el fuego de 5 meses y los mil años que soñemos juntos.</p>
+    <p style="text-align:right;">— El hombre que te ama sin medida, tu compañero eterno.</p>
+  </div>
+</section>
+
+<footer>✦ Hecho con latidos de ingeniería del alma & dedicación exclusiva para ti, Lucero ✦</footer>
+
+<script>
+  // FECHA OFICIAL: 24 de octubre de 2025
+  const fechaInicio = new Date("2025-10-24T00:00:00");
+  
+  // audio ambiente con interacción
+  const audio = document.getElementById('bgAudio');
+  function iniciarAudio() {
+    if(audio.paused) {
+      audio.volume = 0.28;
+      audio.play().catch(e => console.log("interacción requerida"));
+    }
+    document.body.removeEventListener('click', iniciarAudio);
+    document.body.removeEventListener('touchstart', iniciarAudio);
+  }
+  document.body.addEventListener('click', iniciarAudio);
+  document.body.addEventListener('touchstart', iniciarAudio);
+  
+  // Navegación fluida + scroll arriba
+  function go(id) {
+    document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  
+  // CARTA ROMÁNTICA PERSONALIZADA CON NOMBRE LUCERO
+  const cartaDiv = document.getElementById("cartaAmor");
+  if(cartaDiv) {
+    cartaDiv.innerHTML = `
+      <p style="font-size:1.2rem; text-align:center;">〝 Para mi Lucero, 5 meses de magia 〞</p><br>
+      <p>Mi amor, desde aquel <strong>24 de octubre de 2025</strong> en que sellamos nuestro amor, mi mundo dejó de ser gris. Llegaste como una estrella fugaz, pero te quedaste para siempre en mi cielo. <strong>Lucero</strong>, solo tu eres la unica que alegra mis días.</p>
+      <p>Me encanta tu forma de ser única, tu risa que es mi canción preferida, tu intensidad que me enseña a amar sin miedos. La distancia no existe cuando lo que sentimos es tan real. Eres mi persona favorita en este universo y en los que vengan.</p>
+      <p>Gracias por estos 5 meses. Te elijo hoy, mañana y siempre. Eres mi hogar, mi destino, mi estrella.</p>
+      <p style="text-align:right;">Con el corazón en llamas,<br>Tu compañero de vida.</p>
+      <div style="text-align:center;"><i class="fas fa-star" style="color:#f3cf96;"></i> <i class="fas fa-heart" style="color:#f3a683;"></i> <i class="fas fa-star"></i></div>
+    `;
+  }
+  
+  // CONTADOR DE TIEMPO EXACTO (desde 24-Oct-2025)
+  function actualizarContador() {
+    const ahora = new Date();
+    const diff = ahora - fechaInicio;
+    if(diff < 0) {
+      document.getElementById("counter").innerHTML = `<span>✨ El amor está por comenzar ✨</span>`;
+      return;
+    }
+    const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const segundos = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById("counter").innerHTML = `
+      <span>${dias}</span> días · <span>${horas}</span> horas · <span>${minutos}</span> minutos · <span>${segundos}</span> segundos<br>
+      <small style="font-size:0.85rem;">🌹 5 meses de amor eterno junto a ti, Lucero 🌹</small>
+    `;
+  }
+  actualizarContador();
+  setInterval(actualizarContador, 1000);
+  
+  // JUEGO BOTÓN TRAVIESO PERO ROMÁNTICO (para móvil y escritorio)
+  const noBtn = document.getElementById('no');
+  let huyendo = false;
+  
+  function huirBoton() {
+    if(!noBtn) return;
+    const maxX = window.innerWidth - noBtn.offsetWidth - 30;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 100;
+    const randX = Math.max(10, Math.random() * maxX);
+    const randY = Math.max(40, Math.random() * maxY);
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = `${randX}px`;
+    noBtn.style.top = `${randY}px`;
+    noBtn.style.zIndex = '999';
+    noBtn.style.marginLeft = '0';
+  }
+  
+  function resetPosicionSiSale() {
+    if(!noBtn) return;
+    if(noBtn.style.position === 'fixed') {
+      noBtn.style.position = 'relative';
+      noBtn.style.left = 'auto';
+      noBtn.style.top = 'auto';
+      noBtn.style.marginLeft = '15px';
+      noBtn.style.display = 'inline-block';
+    }
+  }
+  
+  window.addEventListener('resize', () => {
+    if(noBtn && noBtn.style.position === 'fixed') {
+      const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 90;
+      let left = parseFloat(noBtn.style.left);
+      let top = parseFloat(noBtn.style.top);
+      if(left > maxX) noBtn.style.left = Math.max(5, maxX) + 'px';
+      if(top > maxY) noBtn.style.top = Math.max(20, maxY) + 'px';
+      if(left < 0) noBtn.style.left = '15px';
+      if(top < 30) noBtn.style.top = '60px';
+    }
+  });
+  
+  function aceptarAmor() {
+    // notificación elegante
+    const toast = document.createElement('div');
+    toast.innerText = '💖 Sabía que dirías que sí, mi Lucero... porque estamos hechos el uno para el otro 💖';
+    toast.style.position = 'fixed';
+    toast.style.bottom = '28%';
+    toast.style.left = '50%';
+    toast.style.transform = 'translateX(-50%)';
+    toast.style.background = '#21181cee';
+    toast.style.backdropFilter = 'blur(20px)';
+    toast.style.padding = '14px 24px';
+    toast.style.borderRadius = '60px';
+    toast.style.border = '1px solid #e4bc7c';
+    toast.style.fontWeight = '500';
+    toast.style.zIndex = '3000';
+    toast.style.color = '#fff1e0';
+    toast.style.fontSize = '0.9rem';
+    toast.style.textAlign = 'center';
+    toast.style.width = 'auto';
+    toast.style.maxWidth = '85vw';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2800);
+    go('secret');
+    // resetear posición del botón
+    if(noBtn) resetPosicionSiSale();
+  }
+  
+  // CORAZONES FLOTANTES CON TOQUE ESTELAR (estrellas y corazones)
+  setInterval(() => {
+    const fly = document.createElement('div');
+    fly.className = 'floating-heart';
+    const icons = ['❤️', '💖', '✨', '⭐', '🌹', '💫', '🌟'];
+    fly.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+    fly.style.left = Math.random() * 95 + '%';
+    fly.style.fontSize = (Math.random() * 20 + 18) + 'px';
+    fly.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    fly.style.opacity = Math.random() * 0.7 + 0.3;
+    document.body.appendChild(fly);
+    setTimeout(() => fly.remove(), 7000);
+  }, 400);
+  
+  // brillo en títulos
+  const titles = document.querySelectorAll('h1');
+  titles.forEach(t => {
+    t.style.animation = 'softGlowTitle 2.8s infinite alternate';
+  });
+  const styleShine = document.createElement('style');
+  styleShine.textContent = `@keyframes softGlowTitle { 0% { text-shadow: 0 0 1px #e4bc7c; } 100% { text-shadow: 0 0 8px #ffdaa0; } }`;
+  document.head.appendChild(styleShine);
+  
+  // Eliminar intro después de tiempo
+  setTimeout(() => {
+    const introDiv = document.getElementById('intro');
+    if(introDiv) introDiv.style.pointerEvents = 'none';
+  }, 5000);
+</script>
+</body>
+</html>
